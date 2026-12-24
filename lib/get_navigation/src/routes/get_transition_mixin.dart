@@ -362,7 +362,9 @@ Cannot read the previousTitle for a route that has not yet been installed''',
     Animation<double> animation,
     Animation<double> secondaryAnimation,
     Widget child, {
-    bool limitedSwipe = false,
+    // [nebula patch] 默认仅允许 iOS 返回手势在左边缘区域触发（对齐 Cupertino 原生行为）。
+    // GetX 上游硬编码 false，会把整个页面都变成返回手势区。
+    bool limitedSwipe = true,
     double initialOffset = 0,
   }) {
     // Check if the route has an animation that's currently participating
